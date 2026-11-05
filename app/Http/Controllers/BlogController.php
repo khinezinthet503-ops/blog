@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\Models\User;
+
+use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
@@ -25,6 +27,15 @@ class BlogController extends Controller
         'blog' =>$blog,
         'randomBlogs'=>Blog::inRandomOrder()->take(3)->get()
      ]);
+    }
+
+    public function subscriptionHandler(Blog $blog)
+    {
+      if(User::find(Auth::id())->isSubscribed($blog)){
+        $blog->unSubscribed();
+      }else
+        $blog->subscribed();
+        return back();
     }
 
   

@@ -1,7 +1,7 @@
  <nav class="navbar navbar-dark bg-dark">
      <div class="container">
          <a class="navbar-brand" href="/">Creative Coder</a>
-         <div class="d-flex">
+         <div class="d-flex ">
              @guest
 
 
@@ -9,6 +9,7 @@
              <a href="/login" class="nav-link">Login</a>
 
              @else
+             <img src="{{auth()->user()->avator}}" width="50" height="50" class="rounded-circle" alt="">
              <a href="/register" class="nav-link">Welcome {{auth()->user()->name}}</a>
              <form action="/logout" method="POST">
                  @csrf

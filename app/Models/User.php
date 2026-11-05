@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 
 #[Fillable(['name', 'email', 'password','username'])]
 #[Hidden(['password', 'remember_token'])]
@@ -40,5 +41,15 @@ class User extends Authenticatable
      public function setPasswordAttribute($value)//mutators
      {
         $this->attributes['password']=bcrypt($value);
+     }
+     public function subscribedBlogs()
+     {
+      return  $this->belongsToMany(Blog::class);
+     }
+     public function isSubscribed($blog)
+     {
+        return Auth::user()->subscribedBlogs &&
+        Auth::user()->subscribedBlogs->contains('id',$blog->id);
+    
      }
 }

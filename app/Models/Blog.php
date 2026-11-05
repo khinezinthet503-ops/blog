@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Blog extends Model
 {   use HasFactory;
-    protected $guarded = ['id'];
+    // protected $guarded = ['id'];
     // protected $fillable = ['title','intro','body'];
 
     protected $with=['author','category'];
@@ -44,5 +45,21 @@ class Blog extends Model
     public function author()
     {
         return $this->belongsTo(User::class,'user_id');
+    }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+    public function subscribers()
+    {
+        return $this->belongsToMany(User::class);
+    }
+    public function unSubscribed()
+    {
+        $this->subscribers()->detach(Auth::id());
+    }
+    public function subscribed()
+    {
+        $this->subscribers()->attach(Auth::id());
     }
 }

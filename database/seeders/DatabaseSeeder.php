@@ -8,6 +8,7 @@ use App\Models\User;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,9 +19,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::truncate();
-        Category::truncate();
-        Blog::truncate();
       
        $frontend= Category::factory()->create(['title'=>'frontend','slug'=>'frontend']);
        $backend=Category::factory()->create(['title'=>'backend','slug'=> 'backend']);

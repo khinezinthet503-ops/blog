@@ -27,6 +27,7 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'username'=>fake()->username(),
+            'avator'=>'https://i.pravatar.cc/300?u='.$this->faker->randomNumber(1,100),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),

@@ -6,7 +6,7 @@
     <x-hero />
     <x-section :blogs="$blogs" />
     <!-- $currentCategory ? $currentCategory :null -->
-    <x-blog-subscribe />
+
 
 
 
