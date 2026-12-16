@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CommentController;
@@ -22,3 +23,13 @@ Route::post('login',[AuthController::class, 'post_login'])->middleware('guest');
 Route::post('/blogs/{blog:slug}/comments',[CommentController::class,'store']);
 
 Route::post('/blogs/{blog:slug}/subscription',[BlogController::class,'subscriptionHandler']);
+
+Route::middleware('can:admin')->group(function()
+{
+Route::get('/admin/blogs  ',[AdminBlogController::class,'index']);
+Route::get('/admin/blogs/create',[AdminBlogController::class, 'create']);
+Route::post('/admin/blogs/create',[AdminBlogController::class, 'store']);
+Route::delete('/admin/blogs/{blog}/delete',[AdminBlogController::class, 'destory']);
+Route::get('/admin/blogs/{blog}/edit',[AdminBlogController::class,'edit']);
+Route::patch('/admin/blogs/{blog}/update',[AdminBlogController::class,'update']);
+});

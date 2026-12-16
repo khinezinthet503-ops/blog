@@ -23,6 +23,7 @@ class BlogFactory extends Factory
             'category_id'=>Category::factory(),
             'title'=>$this->faker->sentence(),
             'slug'=>$this->faker->slug(),
+          
             'intro'=>$this->faker->sentence(),
             'body'=>$this->faker->text(),
             'user_id'=>User::factory()

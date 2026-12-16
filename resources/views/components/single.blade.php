@@ -1,8 +1,7 @@
 <div class="container">
     <div class="row">
         <div class="col-md-6 mx-auto text-center">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs_zkrPQdsdn14bBpmrKOuC0hqdARhCmdcfLMeuhUCnw&s=10"
-                class="card-img-top" alt="..." />
+            <img src="{{$blog->thumbnail_url }}" class="mt-3" alt="..." />
             <h3 class="my-3">{{$blog->title}}</h3>
             <div>
                 <h5> <a href="/users/{{$blog->author->username}} ">Author-{{$blog->author->name}}</a></h5>
@@ -27,7 +26,7 @@
 
             </form>
             <p class="lh-md">
-                {{ $blog->body }}
+                {!! $blog->body!!}
             </p>
         </div>
     </div>

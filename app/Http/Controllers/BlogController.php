@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\User;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
@@ -38,5 +39,6 @@ class BlogController extends Controller
         return back();
     }
 
+ 
   
 }

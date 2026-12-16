@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Str;
 
 class Blog extends Model
 {   use HasFactory;
@@ -62,4 +64,19 @@ class Blog extends Model
     {
         $this->subscribers()->attach(Auth::id());
     }
+
+
+
+protected function thumbnailUrl(): Attribute
+{
+    return Attribute::get(function () {
+        if (!$this->thumbnail) {
+            return null;
+        }
+
+        return Str::startsWith($this->thumbnail, ['http://', 'https://'])
+            ? $this->thumbnail
+            : asset('storage/' . $this->thumbnail);
+    });
+}
 }

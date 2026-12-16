@@ -9,6 +9,12 @@
              <a href="/login" class="nav-link">Login</a>
 
              @else
+             @can('admin')
+             <a href="/admin/blogs" class="nav-link">Dashboard</a>
+
+             @endcan
+
+
              <img src="{{auth()->user()->avator}}" width="50" height="50" class="rounded-circle" alt="">
              <a href="/register" class="nav-link">Welcome {{auth()->user()->name}}</a>
              <form action="/logout" method="POST">

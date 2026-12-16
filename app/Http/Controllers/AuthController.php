@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
@@ -44,7 +45,12 @@ class AuthController extends Controller
           'password'=>['required','min:8','max:255']
      ]);
     if(Auth::attempt($formData)){
-     return redirect("/",)->with('success','Welcome back');
+     if(Auth::user()->is_admin){
+          return redirect('/admin/blogs');
+     }else{
+          return redirect("/",)->with('success','Welcome back');
+     }
+     
     }
     else{
      return redirect()->back()->withErrors([

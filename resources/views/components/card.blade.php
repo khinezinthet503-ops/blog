@@ -1,7 +1,6 @@
 @props(['blog'])
 <div class="card h-100">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs_zkrPQdsdn14bBpmrKOuC0hqdARhCmdcfLMeuhUCnw&s=10"
-        class="card-img-top" alt="..." />
+    <img src="{{$blog->thumbnail_url }}" class="card-img-top" alt="..." />
     <div class="card-body">
         <h3 class="card-title">{{$blog->title}}</h3>
         <p class="fs-6 text-secondary">
